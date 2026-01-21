@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-facade-xml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/entity-facade-xml-3.xsd">
+
+    <party.Party partyId="P1001"
+                 partyTypeEnumId="PERSON"
+                 createdDate="2024-01-10T10:00:00"/>
+
+    <party.Person partyId="P1001"
+                  firstName="Suryansh"
+                  lastName="Pratap"
+                  dateOfBirth="2005-09-15"/>
+
+
+    <party.Party partyId="G1001"
+                 partyTypeEnumId="PARTY_GROUP"
+                 createdDate="2024-01-10T10:05:00"/>
+
+    <party.PartyGroup partyId="G1001"
+                      groupName="Acropolis Institute"
+                      description="Educational Organization"/>
+
+
+    <party.ContactMech contactMechId="CM1001"
+                       contactMechTypeId="EMAIL"
+                       infoString="suryansh.pratap@example.com"
+                       createdDate="2024-01-10T10:10:00"/>
+
+    <party.ContactMech contactMechId="CM1002"
+                       contactMechTypeId="TELECOM_NUMBER"
+                       infoString="+91-9876543210"
+                       createdDate="2024-01-10T10:12:00"/>
+
+
+    <party.PartyContactMech partyId="P1001"
+                            contactMechId="CM1001"
+                            fromDate="2024-01-10T10:15:00"/>
+
+    <party.PartyContactMech partyId="P1001"
+                            contactMechId="CM1002"
+                            fromDate="2024-01-10T10:16:00"/>
+
+</entity-facade-xml>

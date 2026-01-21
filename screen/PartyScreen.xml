@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-3.xsd">
+    
+    <transition name="CreateParty">
+        <service-call name="create#party.Party"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="CreatePerson">
+        <service-call name="PartyServices.create#Person"/>
+        <default-response url="."/>
+    </transition>
+
+    <actions>
+        <entity-find entity-name="party.Party" list="partylist"/>
+    </actions>
+
+    <widgets>
+        <container-dialog id="CreatePartyDialog" button-text="Create_Party">
+            <form-single name="CreatePartyForm" transition="CreateParty">
+                <auto-fields-entity entity-name="party.Party" field-type="edit"/>
+                <field name="createParty">
+                    <default-field title="Create Party">
+                        <submit/>
+                    </default-field>
+                </field>
+            </form-single>
+        </container-dialog>
+
+        <container-dialog id="CreatePersonDialog" button-text="Create_Person">
+            <form-single name="CreatePersonForm" transition="CreatePerson">
+                <auto-fields-entity entity-name="party.Person" field-type="edit"/>
+                <field name="createPerson">
+                    <default-field title="Create Person">
+                        <submit/>
+                    </default-field>
+                </field>
+            </form-single>
+        </container-dialog>
+
+        <label type="h1" text="Party Records"/>
+        <form-list name="PartyList" list="partylist" >
+            <auto-fields-entity entity-name="party.Party" field-type="display" />
+        </form-list>
+    </widgets>
+
+</screen>

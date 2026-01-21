@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resource name="person" displayName="Person REST_API" version="1.0" require-authentication="anonymous-all" >
+
+        <method type="post">
+            <service name="PartyServices.create#Person"/>
+        </method>
+
+</resource>

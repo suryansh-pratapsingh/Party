@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<entities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/entity-definition-3.xsd">
+    <entity entity-name="Party" package="party" cache="true" use="nontransactional">
+        <field name="partyId" type="id" is-pk="true"/>
+        <field name="partyTypeEnumId" type="id" not-null="true"/>
+        <field name="createdDate" type="date-time"/>
+        <relationship type="one" title="PartyType" related="moqui.basic.Enumeration">
+            <key-map field-name="partyTypeEnumId" related="enumId"/>
+            <key-value related="enumTypeId" value="PartyType"/>
+        </relationship>
+        <seed-data>
+            <EnumType description="Party Type" enumTypeId="PartyType"/>
+            <Enumeration description="PERSON" enumId="PERSON" enumTypeId="PartyType"/>
+            <Enumeration description="PARTY GROUP" enumId="PARTY_GROUP" enumTypeId="PartyType"/>
+        </seed-data>
+    </entity>
+
+    <entity entity-name="Person" package="party" cache="true" use="nontransactional">
+        <field name="partyId" type="id" is-pk="true"/>
+        <field name="firstName" type="text-short" not-null="true"/>
+        <field name="lastName" type="text-short" not-null="true"/>
+        <field name="dateOfBirth" type="date" not-null="false"/>
+        <relationship type="one" title="Party" related="party.Party">
+            <key-map field-name="partyId" related="partyId"/>
+        </relationship>
+    </entity>
+
+    <entity entity-name="PartyGroup" package="party"  use="nontransactional">
+        <field name="partyId" type="id" is-pk="true"/>
+        <field name="groupName" type="text-short" not-null="true"/>
+        <field name="description" type="text-short" not-null="false"/>
+        <relationship type="one" title="Party" related="party.Party">
+            <key-map field-name="partyId" related="partyId"/>
+        </relationship>
+    </entity>
+
+    <entity entity-name="ContactMech" package="party" use="nontransactional">
+        <field name="contactMechId" type="id" is-pk="true"/>
+        <field name="contactMechTypeId" type="id" not-null="true"/>
+        <field name="infoString" type="text-short" not-null="false"/>
+        <field name="createdDate" type="date-time" not-null="false"/>
+        <relationship type="one" related="moqui.basic.Enumeration" title="ContactMechType">
+            <key-map field-name="contactMechTypeId" related="enumId"/>
+            <key-value related="enumTypeId" value="ContactMechType"/>
+        </relationship>
+        <seed-data>
+            <EnumType description="Contact Mech Type" enumTypeId="ContactMechType"/>
+            <Enumeration description="EMAIL" enumId="EMAIL" enumTypeId="ContactMechType"/>
+            <Enumeration description="TELECOM NUMBER" enumId="TELECOM_NUMBER" enumTypeId="ContactMechType"/>
+            <Enumeration description="POSTAL ADDRESS" enumId="POSTAL_ADDRESS" enumTypeId="ContactMechType"/>
+        </seed-data>
+    </entity>
+
+    <entity entity-name="PartyContactMech" package="party" use="nontransactional">
+        <field name="partyId" type="id" is-pk="true"/>
+        <field name="contactMechId" type="id" is-pk="true"/>
+        <field name="fromDate" type="date-time" is-pk="true"/>
+        <field name="thruDate" type="date-time"/>
+        <relationship type="one" related="party.Party" title="Party">
+            <key-map field-name="partyId" related="partyId"/>
+        </relationship>
+        <relationship type="one" related="party.ContactMech" title="ContactMechPartyContactMech">
+            <key-map field-name="contactMechId" related="contactMechId"/>
+        </relationship>
+    </entity>
+
+</entities>
